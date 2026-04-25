@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0D1117;
+  --color-card: #161B22;
+  --color-border: #30363D;
+  --color-text: #F0F6FC;
+  --color-muted: #8B949E;
+  --color-stage1: #FF6B35;
+  --color-stage2: #4ECDC4;
+  --color-stage3: #A855F7;
+  --color-stage4: #F59E0B;
+  --color-green: #00D084;
+  --font-display: 'Fredoka One', cursive;
+  --font-body: 'Nunito', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #0D1117;
+  color: #F0F6FC;
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: 'Fredoka One', cursive;
+}
+
+.font-body {
+  font-family: 'Nunito', sans-serif;
+}
+
+/* Stage colors */
+.stage-1 { --stage-color: #FF6B35; }
+.stage-2 { --stage-color: #4ECDC4; }
+.stage-3 { --stage-color: #A855F7; }
+.stage-4 { --stage-color: #F59E0B; }
+
+/* Card animation */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card-animate {
+  animation: fadeInUp 0.4s ease both;
+}
+
+/* Pixel dots background */
+.pixel-bg {
+  background-image: radial-gradient(circle, #30363D 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Glow text */
+.glow-text {
+  text-shadow: 0 0 30px rgba(0, 208, 132, 0.5);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #161B22; }
+::-webkit-scrollbar-thumb { background: #30363D; border-radius: 3px; }
+
+/* Hero float animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+.float-anim {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+/* ── Mobile responsive ────────────────────────────── */
+
+/* Hide header stats on small screens */
+@media (max-width: 640px) {
+  .dash-stats { display: none !important; }
+}
+
+/* Stage cards: smaller min on mobile */
+@media (max-width: 640px) {
+  .stage-cards-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .lessons-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .course-selector button {
+    padding: 6px 10px !important;
+    font-size: 13px !important;
+  }
+  .hero-stats {
+    gap: 10px !important;
+  }
+  .hero-stats > div {
+    min-width: 70px !important;
+    padding: 10px 12px !important;
+  }
+  .filter-bar {
+    gap: 6px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .course-selector {
+    gap: 4px !important;
+    padding: 4px !important;
+  }
+  .course-selector button span:last-child {
+    display: none;
+  }
+}
+
+/* Dashboard: sidebar overlay on mobile */
+@media (max-width: 768px) {
+  .dash-sidebar {
+    position: fixed !important;
+    left: 0;
+    top: 56px; /* header height */
+    bottom: 0;
+    z-index: 100;
+    box-shadow: 4px 0 24px rgba(0,0,0,0.5);
+  }
+  .dash-sidebar-closed {
+    width: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  .dash-main {
+    padding: 10px !important;
+  }
+  .dash-mobile-backdrop {
+    display: block !important;
+  }
+}
